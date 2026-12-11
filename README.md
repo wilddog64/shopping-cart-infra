@@ -401,8 +401,8 @@ ephemeral ACG sandbox S3 — images survive pod restarts via a 10Gi PVC.
 - [MinIO Image Pipeline](docs/minio-image-pipeline.md) - Architecture, components, bootstrap sequence, and image URL format
 
 **Quick reference**:
-- MinIO API: `ClusterIP :9000` (internal) / NodePort `30900` (local access)
-- MinIO console: `http://<node-ip>:30901`
+- MinIO API: `ClusterIP :9000` (internal); local access: `kubectl -n shopping-cart-data port-forward svc/minio 9000:9000`
+- MinIO console: `kubectl -n shopping-cart-data port-forward svc/minio 9001:9001`, then `http://localhost:9001`
 - Images proxied at: `/minio/product-images/<subcategory-slug>.jpg`
 - Credentials: Vault `secret/data/minio/credentials`
 
