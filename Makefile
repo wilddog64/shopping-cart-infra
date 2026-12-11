@@ -312,8 +312,8 @@ apps-deploy: ## Deploy all application services
 
 apps-test: ## Test application endpoints
 	@echo "${BLUE}=== Testing Application Endpoints ===${RESET}"
-	@echo -n "product-catalog: " && kubectl exec -n $(APPS_NS) -l app.kubernetes.io/name=product-catalog -- wget -qO- http://localhost:8080/health 2>/dev/null || echo "FAIL"
-	@echo -n "order-service:   " && kubectl exec -n $(APPS_NS) -l app.kubernetes.io/name=order-service -- wget -qO- http://localhost:8080/actuator/health 2>/dev/null | head -c 50 || echo "FAIL"
+	@echo -n "product-catalog: " && kubectl exec -n $(APPS_NS) deploy/product-catalog -- curl -sf http://localhost:8080/health 2>/dev/null || echo "FAIL"
+	@echo -n "order-service:   " && out=$$(kubectl exec -n $(APPS_NS) deploy/order-service -- wget -qO- http://localhost:8080/actuator/health 2>/dev/null) && printf '%.50s\n' "$$out" || echo "FAIL"
 	@echo -n "basket-service:  " && kubectl exec -n $(APPS_NS) -l app.kubernetes.io/name=basket-service -- wget -qO- http://localhost:8083/health 2>/dev/null || echo "FAIL"
 
 ##@ Container Images
