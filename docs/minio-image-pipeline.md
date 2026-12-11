@@ -48,7 +48,7 @@ graph TD
 | File | Purpose |
 |------|---------|
 | `statefulset.yaml` | MinIO server, PVC 10Gi, sync-wave 1 |
-| `service.yaml` | ClusterIP :9000 (API) + :9001 (console); NodePort 30900 |
+| `service.yaml` | ClusterIP :9000 (API) + :9001 (console) |
 | `secret.yaml` | ESO ExternalSecret → Vault `secret/data/minio/credentials` |
 | `bucket-init-job.yaml` | PostSync Job: creates `product-images` bucket, sets anonymous read |
 | `image-upload-job.yaml` | PostSync Job: downloads ~20 Picsum images, uploads to MinIO |
@@ -155,5 +155,5 @@ This is added to `bin/acg-up` Vault seeding step (see k3d-manager spec).
 
 ## Accessing MinIO console
 
-MinIO console is available at `http://<node-ip>:30901` (NodePort 30901).
+MinIO console: `kubectl -n shopping-cart-data port-forward svc/minio 9001:9001`, then `http://localhost:9001`.
 Credentials come from Vault `secret/data/minio/credentials`.

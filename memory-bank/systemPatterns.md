@@ -21,7 +21,7 @@ shopping-cart-data (infrastructure layer)
 
 shopping-cart-apps (application layer)
 ├── Deployments: product-catalog, basket, order, frontend (via Helm)
-├── Services: ClusterIP + NodePort for each application
+├── Services: ClusterIP for each application
 └── ConfigMaps: application configuration
 ```
 

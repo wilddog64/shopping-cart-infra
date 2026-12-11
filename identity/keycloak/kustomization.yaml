@@ -19,7 +19,7 @@ configMapGenerator:
   - KC_PROXY=edge
   - KC_HTTP_ENABLED=true
   - KC_HEALTH_ENABLED=true
-  - KC_METRICS_ENABLED=true
+  - KC_METRICS_ENABLED=false
   - KC_REALM=shopping-cart
   - LDAP_CONNECTION_URL=ldap://openldap.identity.svc.cluster.local:389
   - LDAP_USERS_DN=ou=users,dc=home,dc=org
