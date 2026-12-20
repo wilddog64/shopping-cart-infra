@@ -29,6 +29,14 @@ class ArgocdSecretLabelsTests(unittest.TestCase):
     def test_external_secret_contract_is_preserved(self):
         self.assertEqual(self.secret["metadata"]["name"], "argocd-oidc-secret")
         self.assertEqual(self.secret["metadata"]["namespace"], "cicd")
+        self.assertEqual(self.secret["metadata"]["labels"], {
+            "app.kubernetes.io/name": "argocd-oidc-secret",
+            "app.kubernetes.io/part-of": "argocd",
+        })
+        self.assertEqual(self.secret["spec"]["secretStoreRef"], {
+            "name": "vault-backend",
+            "kind": "ClusterSecretStore",
+        })
         self.assertEqual(self.secret["spec"]["refreshInterval"], "15m")
         self.assertEqual(self.secret["spec"]["target"]["name"], "argocd-secret")
         self.assertEqual(self.secret["spec"]["target"]["creationPolicy"], "Merge")
