@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `argocd/config/argocd-secret.yaml`: align the ExternalSecret template's instance and component labels with the Argo CD chart to prevent field ownership conflicts.
 - Keycloak metrics disabled; Keycloak and MinIO NodePort Services removed (security).
 - `data-layer/minio/image-upload-configmap.yaml`: remove the cropped slug tag from generated product images and refresh existing images when the art version changes.
 - The image-upload Job now runs the signed `minio-image-uploader:1.0.0` by digest with no run-time `pip install`, and `copy-mc` is digest-pinned. The uploader workflow takes its tag from `data-layer/minio/uploader/VERSION` and skips publishing (with a warning) when that version already exists, so a published tag is never overwritten.
